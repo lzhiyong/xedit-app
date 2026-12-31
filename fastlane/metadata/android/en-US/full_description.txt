@@ -39,7 +39,7 @@ XEdit is a code editor for Android, built to stay smooth on large source files. 
 
 <b>Robustness</b>
 <ul>
-<li>Java crashes, native crashes and ANRs are caught and shown in a separate process, where they can be copied, exported or reported</li>
+<li>Java crashes, native crashes and ANRs are caught and shown in a separate process, where they can be copied or exported</li>
 </ul>
 
 <b>Good to know</b>

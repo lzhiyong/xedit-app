@@ -95,6 +95,10 @@ void JNICALL parser_set_included_ranges(JNIEnv *env, jobject thiz, jobject value
     TSRange *ranges = (TSRange *)calloc(size, sizeof(TSRange));
     for (uint32_t i = 0; i < size; ++i) {
         jobject range_object = CALL_METHOD(Object, value, List_get, (jint)i);
+        if (env->ExceptionCheck()) {
+            free((void*)ranges);
+            return; // nothing to do
+        }
         *(ranges + i) = unmarshal_range(env, range_object);
         env->DeleteLocalRef(range_object);
     }

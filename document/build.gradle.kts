@@ -13,6 +13,8 @@ android {
     buildToolsVersion = libs.versions.buildTools.get()
     
     defaultConfig {
+        // unset, a library defaults to 1 and the manifest merger adds READ_PHONE_STATE
+        minSdk = libs.versions.minSdk.get().toInt()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
